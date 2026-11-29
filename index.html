@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#321a16">
-<title>Fatia Feliz | Autoatendimento</title>
+<title>Freddy's Midnight Pizza | Autoatendimento</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
 <main id="totem">
 
   <section id="home" class="screen active">
@@ -16,36 +17,64 @@
       <div class="logo logo-home" data-logo></div>
       <div class="home-copy">
         <p class="eyebrow">ASSADA NA HORA · FEITA PRA COMPARTILHAR</p>
-        <h1>Hoje pede<br><em>pizza feliz.</em></h1>
-        <p>Monte seu pedido com seus sabores favoritos.</p>
+        <h1>Que tal pedir uma <br><em>Pizza Temática.</em></h1>
+        <p class="home-description">Monte seu pedido com seus sabores favoritos.</p>
       </div>
-      <div class="home-photo">
-        <img src="assets/pizza-calabresa.jpg" alt="Pizza de calabresa com queijo derretido, recém-saída do forno">
-        <span class="photo-stamp">FEITA NA HORA</span>
+
+      <!-- Mural de Pôsteres Clássicos da Pizzaria -->
+      <div class="poster-wall" aria-label="Pôsteres temáticos da pizzaria">
+        <figure class="poster-frame tilt-left">
+          <img src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Poster_Family_Diner.png" alt="Fredbear's Family Diner Poster">
+          <figcaption>CLÁSSICO DA CASA</figcaption>
+        </figure>
+        <figure class="poster-frame featured">
+          <img src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Celebrate_Poster_FNaF1.png" alt="Celebrate FNaF 1 Poster">
+          <figcaption>CELEBRATE!</figcaption>
+        </figure>
+        <figure class="poster-frame tilt-right">
+          <img src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Fnaf2_Poster.png" alt="Five Nights at Freddy's 2 Poster">
+          <figcaption>ATRAÇÃO DA NOITE</figcaption>
+        </figure>
+        <figure class="poster-frame tilt-left">
+          <img src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Poster_Helpy.png" alt="Helpy Hang in There Poster">
+          <figcaption>DICA DO HELPY</figcaption>
+        </figure>
       </div>
+
       <button class="btn btn-primary start-btn" data-a="start">COMEÇAR PEDIDO <span aria-hidden="true">›</span></button>
       <p class="home-note"><span class="touch-icon" aria-hidden="true">✦</span> Toque para começar</p>
     </div>
   </section>
 
-  <section id="menu" class="screen">
+ <section id="menu" class="screen">
     <header class="top">
       <div class="top-brand"><div class="logo" data-logo></div></div>
-      <div class="top-title"><span class="eyebrow">CARDÁPIO</span><h2>O que vai pedir?</h2></div>
       <button class="cart-btn" data-a="go" data-v="cart" aria-label="Abrir carrinho, 0 itens">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
         <span>Meu pedido</span><b id="badge" aria-live="polite">0</b>
       </button>
     </header>
     <nav id="cats" class="cats" aria-label="Categorias do cardápio"></nav>
-    <div id="products" class="scroll" aria-live="polite"></div>
+
+    <div id="products" class="scroll" aria-live="polite">
+      <div class="ad-carousel" aria-label="Anúncios da pizzaria">
+        <img class="ad-slide active" src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Propagandas/propaganda1.png" alt="Anúncio da pizzaria 1">
+        <img class="ad-slide" src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Propagandas/propaganda2.png" alt="Anúncio da pizzaria 2">
+        <img class="ad-slide" src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Propagandas/propaganda3.png" alt="Anúncio da pizzaria 3">
+        <img class="ad-slide" src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Propagandas/propaganda4.png" alt="Anúncio da pizzaria 4">
+        <img class="ad-slide" src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Propagandas/propaganda5.png" alt="Anúncio da pizzaria 5">
+      </div>
+
+      <div id="products-list"></div>
+    </div>
+
     <footer id="menu-bar" class="bar hide"></footer>
   </section>
 
   <section id="custom" class="screen">
     <header class="top">
       <button class="back" data-a="go" data-v="menu"><span aria-hidden="true">‹</span> Voltar</button>
-      <div class="top-title"><h2>Sua pizza</h2></div>
+      <div class="top-title"><h2>Sua Pizza</h2></div>
       <button class="cart-btn compact-cart" data-a="go" data-v="cart" aria-label="Abrir pedido">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
         <b data-cart-count aria-live="polite">0</b>
@@ -108,6 +137,16 @@
         <span>Pagamento</span><b id="ok-pay"></b>
       </div>
       <p id="ok-items" class="ticket-items"></p>
+      
+      <div class="success-posters" aria-hidden="true">
+        <div class="mini-poster">
+          <img src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Sol_Poster.png" alt="Sunnydrop Poster">
+        </div>
+        <div class="mini-poster">
+          <img src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Lua_Poster.png" alt="Moondrop Poster">
+        </div>
+      </div>
+
       <p class="muted">Aguarde seu número ser chamado no balcão.</p>
       <button class="btn btn-primary" data-a="newOrder">INICIAR NOVO PEDIDO</button>
     </div>
@@ -115,7 +154,30 @@
 
   <div id="modal" class="modal"><div class="sheet" id="sheet"></div></div>
   <div id="toast" class="toast"></div>
-</main>
-<script src="script.js"></script>
+  <div id="cancel-modal" class="modal">
+    <div class="sheet">
+      <h2>Cancelar pedido?</h2>
+      <p>Deseja realmente cancelar seu pedido? Todos os itens e escolhas serão removidos.</p>
+
+      <div class="btns">
+        <button class="btn btn-ghost" data-a="closeCancel">VOLTAR AO PEDIDO</button>
+        <button class="btn btn-primary" data-a="confirmCancel">SIM, CANCELAR</button>
+      </div>
+    </div>
+  </div>
+
+  </main>
+
+  <audio id="background-music" loop preload="auto">
+    <source src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Musicas/MusicaDeFundo8.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="custom-music" loop preload="auto">
+    <source src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Musicas/MusicaDeFundo6.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="site-music" loop preload="auto">
+    <source src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Musicas/MusicaDeFundo7.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
 </body>
 </html>

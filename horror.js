@@ -1,3 +1,9 @@
+const hora = new Date().getHours(); 
+
+if (hora >= 6) {
+    window.location.replace('index.html');
+}
+
 'use strict';
 /* ============ UTILITÁRIOS ============ */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -11,6 +17,7 @@ const CATS = [
   { id: 'combos', name: 'Combos' }
 ];
 const BASE = { dough: 'tradicional', border: 'tradicional', sauce: 'tradicional', cheese: 'mussarela' };
+const PRODUCT_PATH = './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Produtos/';
 const PRODUCTS = [
   { id: 'p1', cat: 'pizzas', name: 'Pizza Calabresa', desc: 'Molho de tomate, mussarela, calabresa e cebola.', price: 3990, image: 'assets/pizza-calabresa.jpg', cfg: { ...BASE, ings: ['calabresa', 'cebola'] } },
   { id: 'p2', cat: 'pizzas', name: 'Pizza Mussarela', desc: 'Molho de tomate, mussarela, tomate e azeitona.', price: 3490, image: 'assets/pizza-mussarela.jpg', cfg: { ...BASE, ings: ['tomate', 'azeitona'] } },
@@ -25,13 +32,75 @@ const PRODUCTS = [
   { id: 'a1', cat: 'acomp', name: 'Batata frita', desc: 'Porção crocante com sal.', price: 1890, image: 'assets/batata.jpg' },
   { id: 'a2', cat: 'acomp', name: 'Pão de alho', desc: '6 unidades com manteiga de alho.', price: 1590, image: 'assets/pao-de-alho.jpg' },
   { id: 'a3', cat: 'acomp', name: 'Anéis de cebola', desc: 'Empanados e sequinhos.', price: 1990, image: 'assets/aneis-de-cebola.jpg' },
+  { id: 'a4', cat: 'acomp', name: 'Exotic Butters', desc: 'Exotic Butters, perfeitas para degustar algo amanteigado.', price: 4000, image: './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Produtos/Exotic_Butters.png' },
   { id: 's1', cat: 'sobremesas', name: 'Brownie', desc: 'Chocolate intenso, quentinho.', price: 1490, image: 'assets/brownie.jpg' },
   { id: 's2', cat: 'sobremesas', name: 'Sorvete', desc: 'Duas bolas à sua escolha.', price: 1290, image: 'assets/sorvete.jpg' },
   { id: 's3', cat: 'sobremesas', name: 'Fatia de bolo', desc: 'Bolo da casa com cobertura.', price: 1390, image: 'assets/bolo.jpg' },
+  { id: 's4', cat: 'sobremesas', name: 'Cupcake', desc: 'Cupcake especial, feito diretamente pela chica!.', price: 2000, image: './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/2D/Cupcake.png' },
   { id: 'c1', cat: 'combos', name: 'Combo Solo', desc: 'Pizza pequena + refrigerante lata.', price: 3490, image: 'assets/pizza-mussarela.jpg' },
   { id: 'c2', cat: 'combos', name: 'Combo Casal', desc: 'Pizza grande + refrigerante 2L.', price: 6290, image: 'assets/pizza-calabresa.jpg' },
   { id: 'c3', cat: 'combos', name: 'Combo Família', desc: 'Pizza família + 2L + batata frita.', price: 8490, image: 'assets/pizza-pepperoni.jpg' }
 ];
+
+const PRODUCT_IMAGES = {
+  'Pizza Calabresa': 'pizza_calabresa.png',
+  'Pizza Mussarela': 'pizza_mussarela.png',
+  'Pizza Pepperoni': 'pizza_pepperoni.png',
+  'Frango c/ Catupiry': 'frango_com_catupiry.png',
+  'Pizza Portuguesa': 'pizza_portuguesa.png',
+  'Pizza Bacon': 'pizza_bacon.png',
+  'Refrigerante lata': 'refrigerante_lata_350ml.png',
+  'Refrigerante 2L': 'refrigerante_2l.png',
+  'Suco natural': 'suco_natural_laranja_400ml.png',
+  'Água mineral': 'agua_mineral_500ml.png',
+  'Brownie': 'brownie.png',
+  'Sorvete': 'sorvete.png',
+  'Fatia de bolo': 'fatia_de_bolo.png',
+  'Cupcake': 'Cupcake.png',
+  'Batata frita': 'Batata_frita.png',
+  'Anéis de cebola': 'Aneis_cebola.png',
+  'Pão de alho': 'Pao_alho.png',
+  'Combo Solo': 'Combo_solo.png',
+  'Combo Casal': 'Combo_casal.png',
+  'Combo Família': 'Combo_familia.png'
+};
+
+function getProductImage(name) {
+  const image = PRODUCT_IMAGES[name];
+
+  return image
+    ? `./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Produtos/${image}`
+    : null;
+}
+
+PRODUCTS.forEach(p => {
+  const image = getProductImage(p.name);
+  if (image) p.image = image;
+});
+
+// Pôsteres temáticos por categoria (preenchem os espaços do grid)
+const CATEGORY_POSTERS = {
+  bebidas: {
+    img: './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Fiztime_PopSoda_Poster.png',
+    title: 'Fiztime Pop Soda!',
+    desc: 'A bebida oficial para acompanhar sua pizza.'
+  },
+  acomp: {
+    img: './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Poster_Helpy.png',
+    title: 'Dica do Helpy',
+    desc: 'Porções crocantes feitas na hora!'
+  },
+  sobremesas: {
+    img: './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Sol_Poster.png',
+    title: 'Hora do Doce!',
+    desc: 'Aproveite o melhor da nossa confeitaria.'
+  },
+  combos: {
+    img: './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Posters/Celebrate_Poster_FNaF1.png',
+    title: 'Celebrate!',
+    desc: 'Chame a turma e aproveite nossos combos.'
+  }
+};
 
 // Opções da pizza personalizada: [id, nome, preço em centavos]
 const OPT = {
@@ -59,24 +128,41 @@ const ING = {
 const ING_KEYS = Object.keys(ING);
 const PAY = { pix: 'PIX', credito: 'Crédito', debito: 'Débito', dinheiro: 'Dinheiro' };
 
+const SPRINGTRAP_IMAGE = './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/SpringTrapTremendo.webp';
+
+const springtrapAudio = new Audio('./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/SpringTrapJumpScare.mp3');
+
+springtrapAudio.volume = 0.8;
+
+let springtrapTimer;
+let springtrapFlashTimer;
+
 /* ============ ESTADO ============ */
-const S = { cat: 'pizzas', cart: [], cfg: null, pay: 'pix', received: 0 };
+const S = { cat: 'pizzas', cart: [], cfg: null, pay: 'pix', received: 0, springtrap: false };
 const optName = (g, id) => (OPT[g].find(o => o[0] === id) || [, ''])[1];
 const optPrice = (g, id) => (OPT[g].find(o => o[0] === id) || [0, 0, 0])[2];
 
 /* ============ VISUAL (fotografia de produto e marca) ============ */
 function pizzaPhoto(c) {
-  const image = c.ings.includes('pepperoni') ? 'assets/pizza-pepperoni.jpg'
-    : c.ings.includes('calabresa') ? 'assets/pizza-calabresa.jpg'
-      : c.ings.includes('bacon') ? 'assets/pizza-bacon.jpg'
-        : c.ings.includes('frango') ? 'assets/pizza-frango.jpg'
-          : c.ings.includes('presunto') ? 'assets/pizza-portuguesa.jpg' : 'assets/pizza-mussarela.jpg';
+  const image = c.ings.includes('pepperoni') ? PRODUCT_PATH + 'pizza_pepperoni.png'
+    : c.ings.includes('calabresa') ? PRODUCT_PATH + 'pizza_calabresa.png'
+      : c.ings.includes('bacon') ? PRODUCT_PATH + 'pizza_bacon.png'
+        : c.ings.includes('frango') ? PRODUCT_PATH + 'frango_com_catupiry.png'
+          : c.ings.includes('presunto') ? PRODUCT_PATH + 'pizza_portuguesa.png'
+            : PRODUCT_PATH + 'pizza_mussarela.png';
+
   const toppings = c.ings.length ? c.ings.map(k => ING[k].n).join(' · ') : 'Sem ingredientes adicionais';
+
   return `<div class="pizza-photo-wrap"><img src="${image}" alt="Fotografia de pizza com ${toppings}" loading="lazy"><span class="photo-toppings">${toppings}</span></div>`;
 }
 let pizzaArtId = 0;
 const PIZZA_POINTS = [[100,34],[130,42],[155,63],[163,96],[146,128],[119,151],[83,151],[54,129],[37,98],[47,65],[76,43],[104,81],[132,101],[89,119],[119,124]];
 function pizzaVisual(c) {
+    if (S.springtrap) {
+    return `<div class="pizza-art-wrap springtrap-art-wrap">
+      <img class="springtrap-preview" src="${SPRINGTRAP_IMAGE}" alt="SpringTrap">
+    </div>`;
+  }
   const id = `pizza-art-${++pizzaArtId}`;
   const sauce = c.sauce === 'branco' ? '#eee1c8' : c.sauce === 'barbecue' ? '#713729' : '#b83b2b';
   const cheese = c.cheese === 'catupiry' ? '#fff1cb' : c.cheese === 'cheddar' ? '#f0a83a' : c.cheese === 'parmesao' ? '#f5e3a8' : '#f4df9b';
@@ -129,7 +215,7 @@ function pizzaVisual(c) {
     </defs>
     <ellipse cx="101" cy="105" rx="91" ry="91" fill="#25160f" opacity=".2" filter="url(#${id}-shadow)"/>
     <circle cx="100" cy="96" r="91" fill="url(#${id}-crust)" stroke="#83502c" stroke-width="2"/>
-    <image href="assets/pizza-mussarela.jpg" x="9" y="5" width="182" height="182" preserveAspectRatio="xMidYMid slice" mask="url(#${id}-rim)" opacity=".72"/>
+   <image href="${PRODUCT_PATH}pizza_mussarela.png" x="9" y="5" width="182" height="182" preserveAspectRatio="xMidYMid slice" mask="url(#${id}-rim)" opacity=".72"/>
     ${crustBlisters}
     <path d="${surfaceShape}" fill="${c.sauce ? `url(#${id}-sauce)` : '#d9a968'}"/>
     ${doughSpecks}
@@ -141,54 +227,403 @@ function pizzaVisual(c) {
   </svg></div>`;
 }
 function productPhoto(p) {
-  return p.cfg ? pizzaPhoto(p.cfg) : `<img src="${p.image}" alt="${p.name}" loading="lazy">`;
+  return `<img src="${p.image}" alt="${p.name}" loading="lazy">`;
 }
+
+
 function renderLogos() {
   $$('[data-logo]').forEach(e => {
-    e.innerHTML = '<span class="brand-mark" aria-hidden="true">F</span><span class="brand-name">Fatia <strong>Feliz</strong></span>';
+    e.innerHTML = `
+      <span class="freddy-logo-box">
+        <img class="freddy-logo" src="./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Logo/1C3dIMPrOTamrc50sS.png" alt="Freddy"
+        >
+      </span>
+      <span class="brand-name">Freddy's Midnight <strong>Pizza</strong></span>
+    `;
   });
 }
 
+
+
+const backgroundMusic = $('#background-music');
+
+if (backgroundMusic) {
+  backgroundMusic.volume = 0.3;
+}
+
+function playBackgroundMusic() {
+  if (backgroundMusic) backgroundMusic.play().catch(() => {});
+}
+
+function pauseBackgroundMusic() {
+  if (backgroundMusic) backgroundMusic.pause();
+}
+
+const homeSound = $('#som-home');
+let homeSoundUnlocked = false;
+
+function playHomeSound() {
+  if (!homeSound) return;
+
+  homeSound.currentTime = 0;
+
+  homeSound.play().catch(() => {
+    if (homeSoundUnlocked) return;
+
+    const unlockHomeSound = () => {
+      homeSoundUnlocked = true;
+
+      document.removeEventListener('pointerdown', unlockHomeSound);
+      document.removeEventListener('keydown', unlockHomeSound);
+
+      homeSound.currentTime = 0;
+      homeSound.play().catch(() => {});
+    };
+
+    document.addEventListener('pointerdown', unlockHomeSound);
+    document.addEventListener('keydown', unlockHomeSound);
+  });
+}
+
+document.addEventListener('click', () => {
+  if (backgroundMusic.paused) {
+    playBackgroundMusic();
+  }
+}, { once: true });
+
+
+const randomJumpScares = [
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/JumpScare_Fnaf3_01.webp',
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/JumpScare_Fnaf3_02.webp',
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/JumpScare_Fnaf3_03.webp',
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/JumpScare_Fnaf3_04.webp'
+];
+
+function triggerRandomJumpScare() {
+  if (Math.random() >= 0.10) return;
+
+  const image = document.createElement('img');
+  image.src = randomJumpScares[Math.floor(Math.random() * randomJumpScares.length)];
+  image.onerror = () => console.error('Não foi possível carregar a imagem:', image.src);
+  image.className = 'random-jumpscare';
+  image.alt = 'Jump scare';
+
+  const sound = new Audio('./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/SpringTrapJumpScare.mp3');
+
+  document.body.appendChild(image);
+  sound.play().catch(error => console.warn('Erro ao reproduzir jumpscare:', error));
+
+  setTimeout(() => {
+    sound.pause();
+    sound.currentTime = 0;
+    image.remove();
+
+    const breathingSound = new Audio('./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/Sem_ar.mp3');
+    breathingSound.play().catch(error => console.warn('Erro ao reproduzir Sem_ar:', error));
+
+    const blinkOverlay = document.createElement('div');
+    blinkOverlay.className = 'eye-blink-overlay';
+    document.body.appendChild(blinkOverlay);
+
+    setTimeout(() => {
+      breathingSound.pause();
+      breathingSound.currentTime = 0;
+      blinkOverlay.remove();
+    }, 5000);
+
+  }, 1000);
+}
+
+setInterval(triggerRandomJumpScare, 10000);
+
+
+const randomSounds = [
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Musicas/Boy1.mp3',
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Musicas/Boy2.mp3',
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Musicas/Boy3.mp3',
+  './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Musicas/Andada_vent.mp3'
+];
+
+function triggerRandomSound() {
+  if (Math.random() >= 0.30) return;
+
+  const sound = new Audio(randomSounds[Math.floor(Math.random() * randomSounds.length)]);
+  sound.play();
+}
+
+setInterval(triggerRandomSound, 4000);
+
+
+function triggerSpringtrapWalk() {
+  if (Math.random() >= 0.20) return;
+
+  const image = document.createElement('img');
+  image.src = './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/SpringTrap_Andada.webp';
+  image.className = 'springtrap-walk';
+  image.alt = 'Springtrap';
+
+  const overlay = document.createElement('div');
+  overlay.className = 'projector-flicker';
+
+  const sound = new Audio('./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/SpringTrap_som_andada.ogg');
+  sound.play();
+
+  document.body.append(image, overlay);
+
+  setTimeout(() => {
+    sound.pause();
+    sound.currentTime = 0;
+    image.remove();
+    overlay.remove();
+  }, 2000);
+}
+
+setInterval(triggerSpringtrapWalk, 6000);
+
+
+const itsMeAudio = new Audio('./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/GoldenFreddyItsMe.mp3');
+
+itsMeAudio.volume = 0.8;
+
+let itsMeInterval = null;
+let itsMeTimer = null;
+let itsMeActive = false;
+
+function triggerItsMe() {
+  if (!document.body.classList.contains('horror') || itsMeActive) return;
+
+  itsMeActive = true;
+
+  const container = document.createElement('div');
+  container.className = 'its-me-container';
+
+  for (let i = 0; i < 3; i++) {
+    const text = document.createElement('span');
+
+    text.className = 'its-me-word';
+    text.textContent = "IT'S ME";
+
+    text.style.left = `${10 + Math.random() * 80}%`;
+    text.style.top = `${10 + Math.random() * 80}%`;
+    text.style.animationDelay = `${Math.random() * 0.4}s`;
+
+    text.addEventListener('animationiteration', () => {
+      text.style.left = `${10 + Math.random() * 80}%`;
+      text.style.top = `${10 + Math.random() * 80}%`;
+});
+
+    container.appendChild(text);
+  }
+
+  document.body.appendChild(container);
+
+  itsMeAudio.currentTime = 0;
+  itsMeAudio.play().catch(error => {
+    console.warn("Não foi possível reproduzir o áudio IT'S ME:", error);
+  });
+
+  itsMeTimer = setTimeout(() => {
+    container.remove();
+
+    itsMeAudio.pause();
+    itsMeAudio.currentTime = 0;
+
+    itsMeActive = false;
+  }, 5000);
+}
+
+function startItsMeSystem() {
+  if (itsMeInterval) return;
+
+  itsMeInterval = setInterval(() => {
+    if (Math.random() < 0.4) {
+      triggerItsMe();
+    }
+  }, 8000);
+}
+
+function stopItsMeSystem() {
+  clearInterval(itsMeInterval);
+  clearTimeout(itsMeTimer);
+
+  itsMeInterval = null;
+  itsMeTimer = null;
+  itsMeActive = false;
+
+  itsMeAudio.pause();
+  itsMeAudio.currentTime = 0;
+
+  document.querySelector('.its-me-container')?.remove();
+}
+
+function verifyHour() {
+  document.body.classList.add('horror');
+  document.body.classList.remove('normal');
+
+  startItsMeSystem();
+}
+
+verifyHour();
+
+
+
+
 /* ============ NAVEGAÇÃO ============ */
 function go(id) {
-  $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-  if (id === 'menu') { renderCategories(); renderProducts(); }
-  if (id === 'cart') renderCart();
-  if (id === 'checkout') renderCheckout();
-  updateBadge();
+    $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+
+  if (id === 'home') {
+  playHomeSound();
+}
+
+    if (id === 'menu') { renderCategories(); renderProducts(); }
+    if (id === 'cart') renderCart();
+    if (id === 'checkout') renderCheckout();
+
+    updateBadge();
 }
 
 /* ============ CARDÁPIO ============ */
 function renderCategories() {
   $('#cats').innerHTML = CATS.map(c => `<button class="${c.id === S.cat ? 'on' : ''}" aria-pressed="${c.id === S.cat}" data-a="cat" data-v="${c.id}">${c.name}</button>`).join('');
 }
+
 function renderProducts() {
   let h = '<div class="grid">';
-  if (S.cat === 'pizzas') h += `<button class="build" data-a="custom"><img src="assets/pizza-mussarela.jpg" alt="" loading="lazy"><span>Monte sua pizza<small>Escolha tamanho e sabores</small></span><b aria-hidden="true">›</b></button>`;
-  PRODUCTS.filter(p => p.cat === S.cat).forEach(p => {
-    h += `<article class="card"><div class="img">${productPhoto(p)}</div><div class="product-copy"><h4>${p.name}</h4><p>${p.desc}</p></div>
-    <div class="product-footer"><div class="price">${brl(p.price)}</div><button class="btn btn-add" aria-label="Adicionar ${p.name} ao pedido" data-a="add" data-v="${p.id}">ADICIONAR</button></div></article>`;
+
+  if (S.cat === 'pizzas') {
+    h += `<button class="build" data-a="custom">
+      <img src="ArgFnaf-20261116T232651Z-1-001/ArgFnaf/2D/Pizza2D_Animacao.webp" alt="" loading="lazy">
+      <span>Monte sua pizza<small> Escolha tamanho e sabores</small></span>
+      <b aria-hidden="true">›</b>
+    </button>`;
+  }
+
+    PRODUCTS.filter(p => p.cat === S.cat).forEach(p => {
+    const classeBebida = p.cat === 'bebidas' ? 'drink-card' : '';
+
+    h += `<article class="card p-${p.id} ${classeBebida}">
+      <div class="img">${productPhoto(p)}</div>
+      <div class="product-copy">
+        <h4>${p.name}</h4>
+        <p>${p.desc}</p>
+      </div>
+      <div class="product-footer">
+        <div class="price">${brl(p.price)}</div>
+        <button class="btn btn-add"
+          aria-label="Adicionar ${p.name} ao pedido"
+          data-a="add"
+          data-v="${p.id}">ADICIONAR</button>
+      </div>
+    </article>`;
   });
-  $('#products').innerHTML = h + '</div>';
+
+  $('#products-list').innerHTML = h + '</div>';
   updateBar();
 }
+
+
 function updateBar() {
-  const q = cartQty(), b = $('#menu-bar');
-  b.classList.toggle('hide', !q);
-  b.innerHTML = `<div class="total"><small>${q} ${q === 1 ? 'item' : 'itens'}</small><b>${brl(cartTotal())}</b></div><button class="btn btn-primary" data-a="go" data-v="cart">VER PEDIDO</button>`;
+    const q = cartQty(), b = $('#menu-bar');
+
+    b.classList.toggle('hide', !q);
+
+    b.innerHTML = `
+        <div class="total">
+            <small>${q} ${q === 1 ? 'item' : 'itens'}</small>
+            <b>${brl(cartTotal())}</b>
+        </div>
+
+        <div class="bar-actions">
+            <button class="btn btn-cancel" data-a="cancel">
+                CANCELAR PEDIDO
+            </button>
+
+            <button class="btn btn-primary" data-a="go" data-v="cart">
+                VER PEDIDO
+            </button>
+        </div>
+    `;
 }
 
+function cancelOrder() {
+  if (!S.cart.length) return;
+  $('#cancel-modal').classList.add('open');
+}
+
+function confirmCancelOrder() {
+  S.cart = [];
+  S.cfg = null;
+  S.cat = 'pizzas';
+  S.pay = 'pix';
+  S.received = 0;
+
+  saveCart();
+
+  $('#cancel-modal').classList.remove('open');
+  $('#modal')?.classList.remove('open');
+
+  updateBadge();
+  updateBar();
+
+  go('home');
+
+  toast('Pedido cancelado com sucesso!');
+}
+
+
 /* ============ PIZZA PERSONALIZADA ============ */
+function playSpringtrapEffect() {
+  clearTimeout(springtrapTimer);
+  clearTimeout(springtrapFlashTimer);
+
+  const preview = $('.preview');
+
+  springtrapAudio.pause();
+  springtrapAudio.currentTime = 0;
+  springtrapAudio.play().catch(() => {});
+
+  springtrapTimer = setTimeout(() => {
+    springtrapAudio.pause();
+    springtrapAudio.currentTime = 0;
+
+    S.springtrap = false;
+
+    preview.classList.add('springtrap-blackout');
+
+    springtrapFlashTimer = setTimeout(() => {
+      preview.classList.remove('springtrap-blackout');
+      updatePizza();
+    }, 500);
+
+  }, 2000);
+}
+
 function openCustom() {
   S.cfg = { size: 'media', dough: 'tradicional', border: 'tradicional', sauce: null, cheese: null, ings: [] };
+
+  S.springtrap = Math.random() < 0.25;
+
+  springtrapAudio.pause();
+  springtrapAudio.currentTime = 0;
+
   $('#opts').innerHTML = GROUPS.map(([k, t]) => `<div class="opt-group"><h3>${t}</h3><div class="opts">${OPT[k].map(o =>
     `<button class="opt" aria-pressed="false" data-a="opt" data-k="${k}" data-v="${o[0]}">${o[1]}<small>${k === 'size' ? brl(o[2]) : o[2] ? '+ ' + brl(o[2]) : 'incluso'}</small></button>`).join('')}</div></div>`).join('') +
     `<div class="opt-group"><h3>Ingredientes</h3><div class="opts">${ING_KEYS.map(k =>
     `<button class="opt" aria-pressed="false" data-a="ing" data-v="${k}">${ING[k].n}<small>+ ${brl(ING[k].p)}</small></button>`).join('')}</div></div>`;
+
   $('#custom-scroll').scrollTop = 0;
-  go('custom'); updatePizza();
+
+  go('custom');
+  updatePizza();
+
+  if (S.springtrap) {
+    playSpringtrapEffect();
+  }
 }
-function pizzaLines(c) { // única fonte do preço: lista de [descrição, centavos]
+
+
+function pizzaLines(c) {
   const L = [[`Pizza ${optName('size', c.size).toLowerCase()}`, optPrice('size', c.size)]];
   [['dough', 'Massa'], ['border', 'Borda'], ['sauce', 'Molho'], ['cheese', 'Queijo']].forEach(([g, t]) => {
     const p = c[g] ? optPrice(g, c[g]) : 0; if (p) L.push([`${t} ${optName(g, c[g])}`, p]);
@@ -197,7 +632,7 @@ function pizzaLines(c) { // única fonte do preço: lista de [descrição, centa
   return L;
 }
 const calcPrice = c => pizzaLines(c).reduce((t, l) => t + l[1], 0);
-function pizzaItems(c) { // resumo em texto
+function pizzaItems(c) {
   const r = [optName('size', c.size), `Massa ${optName('dough', c.dough).toLowerCase()}`, `Borda ${optName('border', c.border)}`];
   if (c.sauce) r.push(`Molho ${optName('sauce', c.sauce).toLowerCase()}`);
   if (c.cheese) r.push(optName('cheese', c.cheese));
@@ -217,11 +652,10 @@ function updatePizza() {
   const ok = c.sauce && c.cheese, b = $('#btn-review');
   b.disabled = !ok; b.textContent = ok ? 'REVISAR PIZZA' : 'ESCOLHA MOLHO + QUEIJO';
 }
+
 function reviewPizza() {
   const c = S.cfg;
-  $('#sheet').innerHTML = `<h2>Sua pizza</h2><ul>${pizzaItems(c).map(i => `<li>${i}</li>`).join('')}</ul>
-  <div class="total"><small>Total</small><b>${brl(calcPrice(c))}</b></div>
-  <div class="btns"><button class="btn btn-ghost" data-a="closeModal">VOLTAR</button><button class="btn btn-primary" data-a="addCustom">ADICIONAR AO PEDIDO</button></div>`;
+  $('#sheet').innerHTML = `<h2>Sua pizza</h2><ul>${pizzaItems(c).map(i => `<li>${i}</li>`).join('')}</ul><div class="total"><small>Total</small><b>${brl(calcPrice(c))}</b></div><div class="btns"><button class="btn btn-ghost" data-a="closeModal">VOLTAR</button><button class="btn btn-primary" data-a="addCustom">ADICIONAR AO PEDIDO</button></div>`;
   $('#modal').classList.add('open');
 }
 
@@ -237,6 +671,7 @@ function addProduct(id) {
   const p = PRODUCTS.find(x => x.id === id);
   addItem({ key: 'p:' + id, pid: id, name: p.name, desc: p.desc, unit: p.price, cfg: p.cfg, image: p.image });
 }
+
 function addCustom() {
   const c = JSON.parse(JSON.stringify(S.cfg)), unit = calcPrice(c);
   const desc = c.ings.map(k => ING[k].n).concat([optName('cheese', c.cheese), c.border !== 'tradicional' ? 'Borda ' + optName('border', c.border) : null]).filter(Boolean).join(' • ');
@@ -244,10 +679,17 @@ function addCustom() {
   addItem({ key: 'c:' + JSON.stringify(c), name: `Pizza ${optName('size', c.size)}`, desc, unit, cfg: c });
   go('menu');
 }
+
 function changeQty(i, d) { S.cart[i].qty += d; if (S.cart[i].qty < 1) return removeItem(i); saveCart(); renderCart(); }
 function removeItem(i) { S.cart.splice(i, 1); saveCart(); renderCart(); }
 function cartPhoto(it) {
-  if (it.cfg) return pizzaVisual(it.cfg);
+ if (it.cfg) {
+  const originalState = S.springtrap;
+  S.springtrap = false;
+  const html = pizzaVisual(it.cfg);
+  S.springtrap = originalState;
+  return html;
+}
   const image = it.image || PRODUCTS.find(p => p.id === it.pid)?.image;
   return image ? `<img src="${image}" alt="${it.name}" loading="lazy">` : '';
 }
@@ -339,8 +781,12 @@ const ACTIONS = {
   pay: v => { S.pay = v; renderCheckout(); },
   cashq: v => { S.received = +v; renderCheckout(); },
   confirm: confirmOrder,
+  cancel: cancelOrder,
+  closeCancel: () => $('#cancel-modal').classList.remove('open'),
+  confirmCancel: confirmCancelOrder,
   newOrder: () => { S.cat = 'pizzas'; go('home'); }
 };
+
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && ACTIONS[b.dataset.a]) ACTIONS[b.dataset.a](b.dataset.v, b); });
 document.addEventListener('input', e => {
   if (e.target.id !== 'cash') return;
@@ -349,117 +795,374 @@ document.addEventListener('input', e => {
 });
 
 /* ============ INÍCIO ============ */
-renderLogos(); loadCart(); updateBadge();
-
+renderLogos(); loadCart(); updateBadge(); go('home');
 /* ============ CAMERA SYSTEM / EVENTOS OCULTOS ============ */
-const cameraNames = ['CAM 01 — SALÃO', 'CAM 02 — CORREDOR', 'CAM 03 — ESTOQUE', 'CAM 04 — OFFLINE'];
-const cameraMessages = ['CAMERA CONNECTION LOST', 'NO EMPLOYEE FOUND', 'PLEASE REMAIN SEATED', 'SISTEMA OPERACIONAL'];
+const cameraNames = ['CAM 01 — SALÃO', 'CAM 02 — CORREDOR', 'CAM 03 — PALCO', 'CAM 04 — MESAS'];
+
+const CAMERAS_BASE_PATH = './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Cameras/';
+const JUMPSCARE_BASE_PATH = './ArgFnaf-20261116T232651Z-1-001/ArgFnaf/JumpScare/';
+const CHICA_JUMPSCARE_SRC = encodeURI(`${JUMPSCARE_BASE_PATH}JumpScare_Chica.webp`);
+const BONNIE_JUMPSCARE_SRC = encodeURI(`${JUMPSCARE_BASE_PATH}JumpScare_Bonnie.webp`);
+const CAMERA_DEATH_SRC = encodeURI(`${CAMERAS_BASE_PATH}Camera_morte.png`);
+
+const cameraSequences = [
+ 
+  [
+    encodeURI(`${CAMERAS_BASE_PATH}Banheiro.jpeg`),
+    encodeURI(`${CAMERAS_BASE_PATH}Banheiro02.jpeg`),
+    encodeURI(`${CAMERAS_BASE_PATH}Banheiro03.jpeg`)
+  ],
+  
+  [
+    encodeURI(`${CAMERAS_BASE_PATH}Corredor01.jpeg`),
+    encodeURI(`${CAMERAS_BASE_PATH}Corredor02.jpeg`)
+  ],
+  
+  [
+    encodeURI(`${CAMERAS_BASE_PATH}Palco.jpeg`)
+  ],
+ 
+  [
+    encodeURI(`${CAMERAS_BASE_PATH}Mesas.jpeg`),
+    encodeURI(`${CAMERAS_BASE_PATH}Mesas02.jpeg`)
+  ]
+];
+
+const STAGE_STEP_MS = 4500;     
+const JUMPSCARE_SHOW_MS = 4000; 
+
 const cameraOpen = $('#camera-open');
 const cameraPanel = $('#camera-panel');
 const cameraFeed = $('#camera-feed');
-const startedAt = Date.now();
-let interactionCount = 0;
-let lastAnomalyAt = 0;
+const jumpscareEl = $('#camera-jumpscare');
+const jumpscareImgEl = $('#jumpscare-img');
+
+const cameraOpenSound = new Audio(`${CAMERAS_BASE_PATH}AberturaDeCamera.mp3`);
+const cameraSwitchSound = new Audio(`${CAMERAS_BASE_PATH}TrocaDeCamera.mp3`);
+const cameraCloseSound = new Audio(`${CAMERAS_BASE_PATH}FechandoCamera.mp3`);
+const jumpscareSound = new Audio(encodeURI(`${JUMPSCARE_BASE_PATH}JumpScare_Fnaf1.mp3`));
+jumpscareSound.loop = false;
+
+function playCameraSound(audio, onceOnly = false) {
+  if (onceOnly && audio.dataset.playedOnce === 'true') return;
+  if (onceOnly) audio.dataset.playedOnce = 'true';
+  audio.currentTime = 0;
+  audio.play().catch(() => {});
+}
+
 let currentCamera = 0;
+let cam1Stage = 0;         
+let cam4Stage = 0;        
+let bonnieInCorridor = false;
+let jumpscareTriggered = false;
+let dwellTimer = null;
+let chicaHideTimer = null;
+
+function triggerCameraFlicker() {
+  cameraFeed.classList.remove('camera-flicker');
+  void cameraFeed.offsetWidth;
+  cameraFeed.classList.add('camera-flicker');
+}
+
+function getCameraImageSrc(camIndex) {
+  if (camIndex === 0) {
+    const seq = cameraSequences[0];
+    return seq[Math.min(cam1Stage, seq.length - 1)] || seq[0];
+  }
+
+  if (camIndex === 3) {
+    const seq = cameraSequences[3];
+    
+    if (bonnieInCorridor) return seq[0];
+    return seq[Math.min(cam4Stage, seq.length - 1)] || seq[0];
+  }
+
+  if (camIndex === 1) {
+    const seq = cameraSequences[1];
+    
+    if (bonnieInCorridor) return seq[1] || seq[0];
+    return seq[0];
+  }
+
+  const seq = cameraSequences[camIndex] || cameraSequences[0];
+  return seq[0];
+}
+
+function applyCameraImage(camIndex) {
+  const fallbackSrc = (cameraSequences[camIndex] && cameraSequences[camIndex][0]) || cameraSequences[0][0];
+  const src = getCameraImageSrc(camIndex);
+  const feedImg = $('#feed-img');
+
+  if (feedImg && src) {
+    feedImg.onerror = () => {
+      if (feedImg.src !== fallbackSrc) {
+        feedImg.src = fallbackSrc;
+      } else {
+        console.error('Falhou ao carregar câmera ' + (camIndex + 1) + ':', src);
+      }
+    };
+    feedImg.src = src;
+  }
+}
+
+function scheduleActiveCameraProgression() {
+  if (dwellTimer) {
+    clearTimeout(dwellTimer);
+    dwellTimer = null;
+  }
+
+  if (!cameraPanel || !cameraPanel.classList.contains('open')) return;
+  if (jumpscareTriggered) return;
+
+ 
+  const canProgressCam1 = currentCamera === 0;
+  const canProgressCam4 = currentCamera === 3 && !bonnieInCorridor;
+  const canProgressCam2 = currentCamera === 1 && bonnieInCorridor;
+
+  if (!canProgressCam1 && !canProgressCam4 && !canProgressCam2) return;
+
+  dwellTimer = setTimeout(() => {
+    if (!cameraPanel || !cameraPanel.classList.contains('open')) return;
+    if (jumpscareTriggered) return;
+
+    if (currentCamera === 0) {
+      const nextStage = cam1Stage + 1;
+      playCameraSound(cameraSwitchSound);
+      triggerCameraFlicker();
+
+      if (nextStage >= 3) {
+        triggerCameraJumpscare(CHICA_JUMPSCARE_SRC);
+        return;
+      }
+
+      cam1Stage = nextStage;
+      applyCameraImage(0);
+      scheduleActiveCameraProgression();
+      return;
+    }
+
+    if (currentCamera === 3 && !bonnieInCorridor) {
+      playCameraSound(cameraSwitchSound);
+      triggerCameraFlicker();
+
+      if (cam4Stage === 0) {
+      
+        cam4Stage = 1;
+        applyCameraImage(3);
+        scheduleActiveCameraProgression();
+      } else {
+       
+        bonnieInCorridor = true;
+        cam4Stage = 0;
+        applyCameraImage(3);
+      }
+      return;
+    }
+
+    if (currentCamera === 1 && bonnieInCorridor) {
+      playCameraSound(cameraSwitchSound);
+      triggerCameraFlicker();
+     
+      triggerCameraJumpscare(BONNIE_JUMPSCARE_SRC);
+    }
+  }, STAGE_STEP_MS);
+}
 
 function selectCamera(index, transient = false) {
   currentCamera = index;
+
+  if (dwellTimer) {
+    clearTimeout(dwellTimer);
+    dwellTimer = null;
+  }
+
   $$('.camera-tab').forEach((tab, i) => {
     tab.classList.toggle('selected', i === index);
     tab.setAttribute('aria-selected', String(i === index));
   });
+
   cameraFeed.className = `camera-feed feed-${index}` + (transient ? ' camera-flicker' : '');
   $('#feed-label').textContent = cameraNames[index];
   $('#camera-feed').setAttribute('aria-label', `Câmera de segurança: ${cameraNames[index].replace('CAM 0' + (index + 1) + ' — ', '')}`);
-  $('#feed-status').textContent = index === 3 ? 'SIGNAL: LOST' : 'SIGNAL: STABLE';
-  $('#camera-foot').innerHTML = index === 3 ? 'CAMERA 04 — OFFLINE <span>×</span>' : 'CONEXÃO ESTABELECIDA <span>●</span>';
+  $('#feed-status').textContent = 'SIGNAL: STABLE';
+  $('#camera-foot').innerHTML = index === 3 ? '<span>CONEXÃO ESTABELECIDA</span>' : 'CONEXÃO ESTABELECIDA <span>●</span>';
+
+  applyCameraImage(index);
+  scheduleActiveCameraProgression();
+}
+
+function showCameraDeathImage() {
+  if (chicaHideTimer) {
+    clearTimeout(chicaHideTimer);
+    chicaHideTimer = null;
+  }
+
+  if (jumpscareImgEl && CAMERA_DEATH_SRC) {
+    jumpscareImgEl.classList.remove('hidden-char');
+    jumpscareImgEl.classList.add('death-screen');
+    jumpscareImgEl.src = CAMERA_DEATH_SRC;
+  }
+
+  if (jumpscareEl) {
+    jumpscareEl.classList.add('death-active');
+  }
+}
+
+function triggerCameraJumpscare(jumpscareSrc) {
+  if (jumpscareTriggered) return;
+  jumpscareTriggered = true;
+
+  if (dwellTimer) {
+    clearTimeout(dwellTimer);
+    dwellTimer = null;
+  }
+  if (chicaHideTimer) {
+    clearTimeout(chicaHideTimer);
+    chicaHideTimer = null;
+  }
+
+  if (jumpscareImgEl && jumpscareSrc) {
+    jumpscareImgEl.classList.remove('hidden-char', 'death-screen');
+    jumpscareImgEl.src = `${jumpscareSrc}?v=${Date.now()}`;
+  }
+
+  if (jumpscareEl) {
+    jumpscareEl.classList.remove('death-active');
+    jumpscareEl.classList.add('open');
+    jumpscareEl.setAttribute('aria-hidden', 'false');
+  }
+
+  playCameraSound(jumpscareSound, true);
+
+  chicaHideTimer = setTimeout(() => {
+    showCameraDeathImage();
+  }, JUMPSCARE_SHOW_MS);
+}
+
+function resetCamerasSequence() {
+  cam1Stage = 0;
+  cam4Stage = 0;
+  bonnieInCorridor = false;
+  jumpscareTriggered = false;
+
+  jumpscareSound.dataset.playedOnce = 'false';
+  jumpscareSound.pause();
+  jumpscareSound.currentTime = 0;
+
+  if (chicaHideTimer) {
+    clearTimeout(chicaHideTimer);
+    chicaHideTimer = null;
+  }
+
+  if (jumpscareImgEl) {
+    jumpscareImgEl.classList.remove('hidden-char', 'death-screen');
+    jumpscareImgEl.src = '';
+  }
+
+  if (jumpscareEl) {
+    jumpscareEl.classList.remove('open', 'death-active');
+    jumpscareEl.setAttribute('aria-hidden', 'true');
+  }
+
+  selectCamera(currentCamera, false);
 }
 
 function openCameras() {
+  playCameraSound(cameraOpenSound);
+
   cameraPanel.classList.add('open');
   cameraPanel.setAttribute('aria-hidden', 'false');
   cameraOpen.setAttribute('aria-expanded', 'true');
+
   selectCamera(currentCamera);
 }
 
 function closeCameras() {
+  playCameraSound(cameraCloseSound);
+
   cameraPanel.classList.remove('open');
   cameraPanel.setAttribute('aria-hidden', 'true');
   cameraOpen.setAttribute('aria-expanded', 'false');
+
+  if (dwellTimer) {
+    clearTimeout(dwellTimer);
+    dwellTimer = null;
+  }
 }
 
-function showAnomaly(type) {
-  const now = Date.now();
-  if (now - startedAt < 18000 || now - lastAnomalyAt < 28000) return;
-  lastAnomalyAt = now;
-  const message = $('#anomaly-message');
-  if (type === 'glitch') {
-    const active = $('.screen.active');
-    active.classList.add('glitch');
-    setTimeout(() => active.classList.remove('glitch'), 420);
-  } else if (type === 'image_flicker') {
-    const image = $('.screen.active .home-photo img, .screen.active .card .img img, .screen.active .build img');
-    if (image) {
-      image.classList.add('camera-flicker');
-      setTimeout(() => image.classList.remove('camera-flicker'), 700);
-    } else {
-      $('#totem').classList.add('noise-burst');
-      setTimeout(() => $('#totem').classList.remove('noise-burst'), 650);
+if (cameraOpen) cameraOpen.addEventListener('click', openCameras);
+const cameraClose = $('#camera-close');
+if (cameraClose) cameraClose.addEventListener('click', closeCameras);
+$$('.camera-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    const nextCamera = Number(tab.dataset.camera);
+
+    if (nextCamera !== currentCamera) {
+      playCameraSound(cameraSwitchSound);
     }
-  } else if (type === 'camera_change') {
-    if (cameraPanel.classList.contains('open')) selectCamera(Math.floor(Math.random() * 4), true);
-    else {
-      message.textContent = 'CAMERA CONNECTION LOST';
-      message.classList.remove('show');
-      void message.offsetWidth;
-      message.classList.add('show');
-    }
-  } else if (type === 'text_corruption') {
-    message.textContent = cameraMessages[Math.floor(Math.random() * cameraMessages.length)];
-    message.classList.remove('show');
-    void message.offsetWidth;
-    message.classList.add('show');
-  } else if (type === 'shadow') {
-    if (cameraPanel.classList.contains('open')) {
-      cameraFeed.classList.add('shadow-pass');
-      setTimeout(() => cameraFeed.classList.remove('shadow-pass'), 1100);
-    } else {
-      const photo = $('.screen.active .home-photo');
-      if (photo) {
-        photo.classList.add('shadow-pass');
-        setTimeout(() => photo.classList.remove('shadow-pass'), 850);
+
+    selectCamera(nextCamera, true);
+  });
+});
+
+const btnJumpscareReset = $('#btn-jumpscare-reset');
+if (btnJumpscareReset) btnJumpscareReset.addEventListener('click', resetCamerasSequence);
+
+/* ============ CARROSSEL DE PROPAGANDAS ============ */
+(() => {
+  const carousel = document.querySelector('.ad-carousel');
+  if (!carousel) return;
+
+  const normalSlides = [...carousel.querySelectorAll('.ad-slide')];
+  if (normalSlides.length === 0) return;
+
+  const horrorSlide = document.createElement('img');
+  horrorSlide.className = 'ad-slide';
+  horrorSlide.alt = 'Anúncio distorcido';
+  horrorSlide.dataset.horror = 'true';
+  carousel.appendChild(horrorSlide);
+
+  const horrorAds = Array.from(
+    { length: 5 },
+    (_, i) => `./ArgFnaf-20261116T232651Z-1-001/ArgFnaf/Propagandas/propaganda_bizarro_${i + 1}.png`
+  );
+
+  const NORMAL_TIME = 4000;
+  const HORROR_TIME = 8000;
+  const HORROR_CHANCE = 0.25;
+
+  let normalIndex = 0;
+  let timer;
+
+  function activate(slide) {
+    [...normalSlides, horrorSlide].forEach(item => item.classList.remove('active'));
+    slide.classList.add('active');
+  }
+
+  function showNormal(index) {
+    normalIndex = index;
+    activate(normalSlides[normalIndex]);
+
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      if (Math.random() < HORROR_CHANCE) {
+        showHorror();
+      } else {
+        showNormal((normalIndex + 1) % normalSlides.length);
       }
-    }
-  } else {
-    $('#totem').classList.add('noise-burst');
-    setTimeout(() => $('#totem').classList.remove('noise-burst'), 650);
+    }, NORMAL_TIME);
   }
-}
 
-function maybeAnomaly(source) {
-  if (Date.now() - startedAt < 18000 || Date.now() - lastAnomalyAt < 28000) return;
-  const chance = source === 'interaction' ? (interactionCount < 5 ? .008 : .025) : .09;
-  if (Math.random() < chance) {
-    const events = ['glitch', 'image_flicker', 'camera_change', 'text_corruption', 'shadow', 'screen_noise'];
-    showAnomaly(events[Math.floor(Math.random() * events.length)]);
-  }
-}
+  function showHorror() {
+    const randomIndex = Math.floor(Math.random() * horrorAds.length);
+    horrorSlide.src = horrorAds[randomIndex];
+    activate(horrorSlide);
 
-cameraOpen.addEventListener('click', openCameras);
-$('#camera-close').addEventListener('click', closeCameras);
-$$('.camera-tab').forEach(tab => tab.addEventListener('click', () => selectCamera(Number(tab.dataset.camera))));
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && cameraPanel.classList.contains('open')) closeCameras();
-});
-document.addEventListener('click', event => {
-  if (event.target.closest('[data-a]')) {
-    interactionCount++;
-    maybeAnomaly('interaction');
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      showNormal((normalIndex + 1) % normalSlides.length);
+    }, HORROR_TIME);
   }
-});
-window.setInterval(() => {
-  const now = new Date();
-  $('#sys-clock').textContent = now.toLocaleTimeString('pt-BR', { hour12: false });
-  if (Date.now() - startedAt > 24000) cameraOpen.classList.add('ready');
-  if (Math.random() < .12) maybeAnomaly('idle');
-}, 7000);
+
+  showNormal(0);
+})();
